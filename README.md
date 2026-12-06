@@ -6,6 +6,7 @@ Port of [ProjectE](https://github.com/sinkillerj/ProjectE) to the Horizon mod AP
 - Version: `0.1.0`
 - License: `MIT` — the upstream license file is included verbatim in this repository.
 - Credits: Original ProjectE by sinkillerj and contributors; ported to Horizon.
+- Project logo: upstream CurseForge project image, used as `icon.png`.
 
 Transmutation: EMC values, the philosopher's stone, condensers and collectors. A port of sinkillerj's ProjectE to the Horizon mod API.
 
