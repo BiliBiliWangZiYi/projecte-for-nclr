@@ -1,6 +1,6 @@
 id = "projecte"
 name = "ProjectE"
-version = "0.1.0"
+version = "0.1.1"
 description = "Transmutation: EMC values, the philosopher's stone, condensers and collectors. A port of sinkillerj's ProjectE to the Horizon mod API."
 authors = ["ProjectE port for Horizon"]
 license = "MIT"

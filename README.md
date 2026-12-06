@@ -3,7 +3,7 @@
 Port of [ProjectE](https://github.com/sinkillerj/ProjectE) to the Horizon mod API, built for the pinned 6-patch SDK (`69ab572` + patches 0001-0006).
 
 - Mod id: `projecte`
-- Version: `0.1.0`
+- Version: `0.1.1`
 - License: `MIT` — the upstream license file is included verbatim in this repository.
 - Credits: Original ProjectE by sinkillerj and contributors; ported to Horizon.
 - Project logo: upstream CurseForge project image, used as `icon.png`.
