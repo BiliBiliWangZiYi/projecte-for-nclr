@@ -21,9 +21,11 @@ pub use knowledge::{add_emc, knowledge, knowledge_of, learn, set_knowledge, Know
 pub use table::{TransmutationBlock, TransmutationMenu};
 
 use mod_api::{
-    ClientHost, Hooks, ItemTooltipEvent, ModContainer, Registrar, RegistrationContext, ServerHost,
+    ClientHost, ConditionError, Hooks, Identifier, ItemTooltipEvent, LoadCondition,
+    ModContainer, RegisterLoadConditionsEvent, Registrar, RegistrationContext, ServerHost,
     ServerTickEvent, ServerTickPhase, Text,
 };
+use serde_json::Value;
 mod emc;
 
 /// The tooltip line for a value, coloured as ProjectE colours it.
@@ -37,8 +39,58 @@ pub use emc::{client_value_of, value_of, EmcTable, MAX_EMC};
 #[derive(Default)]
 pub struct ProjectE;
 
+/// Upstream's `full_klein_stars` data-pack condition. We do not implement the
+/// stored-EMC Klein star variant, so the ordinary recipes (the `not` branch)
+/// stay and the full-star ones are omitted rather than crafted with a wrong
+/// star.
+struct FullKleinStars;
+
+impl LoadCondition for FullKleinStars {
+    fn test(&self, args: &Value) -> Result<bool, ConditionError> {
+        if !args.as_object().is_some_and(|args| args.is_empty()) {
+            return Err(ConditionError::new(
+                "projecte:full_klein_stars takes no arguments",
+            ));
+        }
+        Ok(false)
+    }
+}
+
+/// Upstream's `tome_enabled` condition. The tome item is declared in this
+/// port, so the gate is on; datapacks can still omit the recipe themselves.
+struct TomeEnabled;
+
+impl LoadCondition for TomeEnabled {
+    fn test(&self, args: &Value) -> Result<bool, ConditionError> {
+        if !args.as_object().is_some_and(|args| args.is_empty()) {
+            return Err(ConditionError::new(
+                "projecte:tome_enabled takes no arguments",
+            ));
+        }
+        Ok(true)
+    }
+}
+
 #[mod_api::horizon_mod]
 impl Hooks for ProjectE {
+    /// Own the two load conditions the shipped ProjectE recipes use. An
+    /// unregistered condition in our namespace makes the whole data load fail,
+    /// which is what the 6-patch client saw on startup.
+    fn register_load_conditions(
+        &self,
+        _: &RegistrationContext,
+        event: &mut RegisterLoadConditionsEvent<'_>,
+    ) {
+        let _ = event.conditions.register(
+            Identifier::parse("projecte:full_klein_stars").expect("literal id"),
+            FullKleinStars,
+        );
+        let _ = event.conditions.register(
+            Identifier::parse("projecte:tome_enabled").expect("literal id"),
+            TomeEnabled,
+        );
+    }
+
     /// The transmutation table's 27 slots, wired to the menu type its data file declares.
     ///
     /// Upstream's `TransmutationContainer` numbers them the same way: 0-7 the input ring, 8 the
