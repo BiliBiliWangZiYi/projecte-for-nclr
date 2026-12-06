@@ -1,12 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "projecte:full_klein_stars"
-      }
-    }
-  ],
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [

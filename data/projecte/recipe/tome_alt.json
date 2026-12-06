@@ -1,15 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "projecte:tome_enabled"
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "projecte:full_klein_stars"
-      }
-    }
-  ],
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "group": "projecte:tome",
